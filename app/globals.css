@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+@layer base{
+  *{
+    scroll-behavior: smooth;
+    scroll-padding: 100px;
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    overflow-x: hidden;
+  }
+  span, a{
+    @apply inline-block;
+  }
+  button, a{
+    @apply cursor-pointer;
+  }
+}
+
+@theme  {
+  /* Colors */
+  --color-background: #000;
+  --color-text: #fff;
+  --color-main-100: rgb(160, 120, 156, 0.1); 
+  --color-main-200: rgb(160, 120, 156, 0.2); 
+  --color-main-300: rgb(160, 120, 156, 0.3); 
+  --color-main-400: rgb(160, 120, 156, 0.4); 
+  --color-main-500: rgb(160, 120, 156, 0.5); 
+  --color-main-600: rgb(160, 120, 156, 0.6); 
+  --color-main-700: rgb(160, 120, 156, 0.7); 
+  --color-main-800: rgb(160, 120, 156, 0.8); 
+  --color-main-900: rgb(160, 120, 156, 0.9);
+
+  /* container */
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-xxl: 1400px;
+
+}
+
+@utility container {
+  width: 100%;
+  padding-inline: 1.5rem;
+  margin-inline: auto;
+
+  @variant sm {
+    max-width: 540px;
+  }
+  @variant md {
+    max-width: 720px;
+  }
+  @variant lg {
+    max-width: 960px;
+  }
+  @variant xl {
+    max-width: 1140px;
+  }
+  @variant 2xl {
+    max-width: 1320px;
+  }
+}
+
+@layer components{
+  .btn{
+    @apply font-bold bg-main-400 text-white py-2 px-4 rounded-full hover:bg-main-600 transition duration-500 ease-in-out;
+  }
+}
+
+
